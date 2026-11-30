@@ -1,0 +1,20 @@
+target_sources(kernel PRIVATE
+    Malloc.cc
+    MemoryBitmap.cc
+    BitmapPageAllocator.cc
+    PhysicalMemoryAllocator.cc
+    ProcessAddressSpace.cc
+    SharedMemoryManager.cc
+    SharedMemoryRegion.cc
+    SharedMemoryMapping.cc
+    KernelMemoryManager.cc
+    KernelPagePool.cc
+    MemoryPool.cc
+    UserMemoryPool.cc
+    MmioPool.cc
+    DeviceMemory.cc
+    ProcessMemoryManager.cc
+    MemoryZone.cc
+    MemoryRegion.cc
+    VirtualMemory.cc
+)
