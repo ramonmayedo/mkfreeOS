@@ -1,0 +1,8 @@
+# mkfreeOS app launcher registry.
+# Formato: Label|elfPath|iconPath  (líneas que empiezan con # se ignoran)
+# Los iconos son opcionales — si el archivo no existe se muestra un
+# placeholder gris en la celda del grid launcher.
+Terminal|a/bin/term2.elf|a/system/icons/terminal.png
+File Explorer|a/bin/fileExplorer.elf|a/system/icons/folder.ico
+Debug Viewer|a/bin/debugviewer.elf|a/system/icons/debug.png
+Notepad|a/bin/notepad.elf|a/system/icons/notepad.png
