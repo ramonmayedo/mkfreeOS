@@ -1,0 +1,48 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": { "major": 3, "minor": 20, "patch": 0 },
+    "configurePresets": [
+        {
+            "name": "x86-debug",
+            "displayName": "x86 Debug (Ninja)",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/x86-debug",
+            "cacheVariables": {
+                "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchain-x86.cmake",
+                "KERNEL_ARCH":          "x86",
+                "CMAKE_BUILD_TYPE":     "Debug"
+            }
+        },
+        {
+            "name": "x86-release",
+            "inherits": "x86-debug",
+            "displayName": "x86 Release (Ninja)",
+            "binaryDir": "${sourceDir}/build/x86-release",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+        },
+        {
+            "name": "x64-debug",
+            "displayName": "x64 Debug (Ninja)",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/x64-debug",
+            "cacheVariables": {
+                "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchain-x64.cmake",
+                "KERNEL_ARCH":          "x64",
+                "CMAKE_BUILD_TYPE":     "Debug"
+            }
+        },
+        {
+            "name": "x64-release",
+            "inherits": "x64-debug",
+            "displayName": "x64 Release (Ninja)",
+            "binaryDir": "${sourceDir}/build/x64-release",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+        }
+    ],
+    "buildPresets": [
+        { "name": "x86-debug",   "configurePreset": "x86-debug" },
+        { "name": "x86-release", "configurePreset": "x86-release" },
+        { "name": "x64-debug",   "configurePreset": "x64-debug" },
+        { "name": "x64-release", "configurePreset": "x64-release" }
+    ]
+}
