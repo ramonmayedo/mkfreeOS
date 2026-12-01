@@ -4,8 +4,11 @@ This folder documents the kernel and OS internals for contributors and reference
 
 ## Index
 
+![mkfreeOS kernel architecture](kernel-architecture.svg)
+
 | Document | Contents |
 |---|---|
+| [design-philosophy.md](design-philosophy.md) | Design decisions — no fork, no TTY, socketpair, pluggable scheduler, no permissions |
 | [arch-adapters.md](arch-adapters.md) | Architecture adapter system — `Arch` struct, all `IArch*` interfaces, x86 bootstrap |
 | [memory.md](memory.md) | Memory subsystem — pools, bitmap allocator, virtual layout, kernel malloc |
 | [scheduler.md](scheduler.md) | Scheduler, round-robin policy, context switching, SMP |
@@ -15,6 +18,12 @@ This folder documents the kernel and OS internals for contributors and reference
 | [devices-drivers.md](devices-drivers.md) | Device manager pub-sub model, bus enumeration, driver pattern |
 | [window-server.md](window-server.md) | Window server wire protocol, events, shared-memory canvas |
 | [syscall-abi.md](syscall-abi.md) | Full syscall ABI — all commands and subcommands |
+| [boot-sequence.md](boot-sequence.md) | 5-phase kernel boot, two-mode concurrency, init.elf launch |
+| [kernel-object-model.md](kernel-object-model.md) | IDevice, IProcessHandleObject, handle table, queryInterface pattern |
+| [creating-a-driver.md](creating-a-driver.md) | Step-by-step driver creation using IDeviceSubscriber |
+| [implementing-arch.md](implementing-arch.md) | Porting guide — implement all IArch* interfaces for a new CPU |
+| [kernel-services.md](kernel-services.md) | All kernel services, initialization order, two-mode concurrency |
+| [device-vfs.md](device-vfs.md) | How devices appear in dev/, IDeviceExport, IProcessHandleProvider |
 
 ## High-level architecture
 

@@ -1,0 +1,310 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 940">
+<defs>
+  <marker id="arr" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#6B7280"/>
+  </marker>
+</defs>
+
+<!-- Background -->
+<rect width="1400" height="940" fill="#f8fafc"/>
+
+<!-- ═══════════════════════════════════════════════════════
+     ZONE 1 — USERSPACE  (y=8 → 80)
+     ═══════════════════════════════════════════════════════ -->
+<rect x="8" y="8" width="1384" height="72" rx="8" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1.5"/>
+<text x="18" y="24" font-family="monospace" font-size="11" font-weight="bold" fill="#1E40AF">USERSPACE</text>
+
+<rect x="18" y="30" width="315" height="42" rx="5" fill="#BFDBFE" stroke="#60A5FA"/>
+<text x="175" y="49" font-family="monospace" font-size="11" font-weight="bold" fill="#1E3A8A" text-anchor="middle">GUI Applications</text>
+<text x="175" y="63" font-family="monospace" font-size="9" fill="#2563EB" text-anchor="middle">notepad · fileExplorer · terminal_w</text>
+
+<rect x="343" y="30" width="315" height="42" rx="5" fill="#BFDBFE" stroke="#60A5FA"/>
+<text x="500" y="49" font-family="monospace" font-size="11" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Window Server</text>
+<text x="500" y="63" font-family="monospace" font-size="9" fill="#2563EB" text-anchor="middle">AF_LOCAL /svc/windowserver · SHM canvas</text>
+
+<rect x="668" y="30" width="315" height="42" rx="5" fill="#BFDBFE" stroke="#60A5FA"/>
+<text x="825" y="49" font-family="monospace" font-size="11" font-weight="bold" fill="#1E3A8A" text-anchor="middle">System Utilities</text>
+<text x="825" y="63" font-family="monospace" font-size="9" fill="#2563EB" text-anchor="middle">init · shell · cat · ls · ps · grep …</text>
+
+<rect x="993" y="30" width="399" height="42" rx="5" fill="#BFDBFE" stroke="#60A5FA"/>
+<text x="1192" y="49" font-family="monospace" font-size="11" font-weight="bold" fill="#1E3A8A" text-anchor="middle">User Libraries</text>
+<text x="1192" y="63" font-family="monospace" font-size="9" fill="#2563EB" text-anchor="middle">libc  ·  libgui  ·  libipc</text>
+
+<!-- Arrow 1→2 -->
+<line x1="700" y1="80" x2="700" y2="90" stroke="#6B7280" stroke-width="2" marker-end="url(#arr)"/>
+
+<!-- ═══════════════════════════════════════════════════════
+     ZONE 2 — SYSCALL ABI  (y=90 → 130)
+     ═══════════════════════════════════════════════════════ -->
+<rect x="8" y="90" width="1384" height="40" rx="6" fill="#FED7AA" stroke="#FB923C" stroke-width="1.5"/>
+<text x="700" y="107" font-family="monospace" font-size="11" font-weight="bold" fill="#7C2D12" text-anchor="middle">─── Syscall ABI ───</text>
+<text x="700" y="122" font-family="monospace" font-size="9" fill="#92400E" text-anchor="middle">sysFileSystem · sysSocket · sysAdminProcess · sysSharedMemory · sysExclusion · sysTime · sysGraphics · sysMouse · sysKeyBoard</text>
+
+<!-- Arrow 2→3 -->
+<line x1="700" y1="130" x2="700" y2="140" stroke="#6B7280" stroke-width="2" marker-end="url(#arr)"/>
+
+<!-- ═══════════════════════════════════════════════════════
+     ZONE 3 — KERNEL CORE  (y=140 → 475)
+     Three equal columns: Memory | Process/Scheduler | VFS+IPC
+     ═══════════════════════════════════════════════════════ -->
+
+<!-- ── MEMORY COLUMN ── -->
+<rect x="8" y="140" width="445" height="335" rx="8" fill="#DCFCE7" stroke="#86EFAC" stroke-width="1.5"/>
+<text x="230" y="160" font-family="monospace" font-size="12" font-weight="bold" fill="#14532D" text-anchor="middle">Memory Subsystem</text>
+
+<rect x="18" y="168" width="425" height="44" rx="5" fill="#BBF7D0" stroke="#4ADE80"/>
+<text x="230" y="186" font-family="monospace" font-size="11" font-weight="bold" fill="#14532D" text-anchor="middle">BitmapPageAllocator</text>
+<text x="230" y="200" font-family="monospace" font-size="9" fill="#166534" text-anchor="middle">physical frames · packed bitmap · next-fit + byte-skip · two-mode lock</text>
+
+<rect x="18" y="221" width="425" height="44" rx="5" fill="#BBF7D0" stroke="#4ADE80"/>
+<text x="230" y="239" font-family="monospace" font-size="11" font-weight="bold" fill="#14532D" text-anchor="middle">VirtualMemory</text>
+<text x="230" y="253" font-family="monospace" font-size="9" fill="#166534" text-anchor="middle">pool registry · IArchVirtualMemory delegation · enableConcurrency()</text>
+
+<rect x="18" y="274" width="425" height="44" rx="5" fill="#BBF7D0" stroke="#4ADE80"/>
+<text x="230" y="292" font-family="monospace" font-size="11" font-weight="bold" fill="#14532D" text-anchor="middle">Malloc</text>
+<text x="230" y="306" font-family="monospace" font-size="9" fill="#166534" text-anchor="middle">kernel heap · first-fit + coalescing · 5-byte packed header</text>
+
+<rect x="18" y="327" width="206" height="44" rx="5" fill="#BBF7D0" stroke="#4ADE80"/>
+<text x="121" y="345" font-family="monospace" font-size="10" font-weight="bold" fill="#14532D" text-anchor="middle">ProcessAddressSpace</text>
+<text x="121" y="359" font-family="monospace" font-size="9" fill="#166534" text-anchor="middle">per-process · sbrk</text>
+
+<rect x="233" y="327" width="210" height="44" rx="5" fill="#BBF7D0" stroke="#4ADE80"/>
+<text x="338" y="345" font-family="monospace" font-size="10" font-weight="bold" fill="#14532D" text-anchor="middle">SharedMemoryManager</text>
+<text x="338" y="359" font-family="monospace" font-size="9" fill="#166534" text-anchor="middle">shmget · shmat · refcount</text>
+
+<rect x="18" y="380" width="425" height="44" rx="5" fill="#BBF7D0" stroke="#4ADE80"/>
+<text x="230" y="398" font-family="monospace" font-size="11" font-weight="bold" fill="#14532D" text-anchor="middle">KernelMemoryManager</text>
+<text x="230" y="412" font-family="monospace" font-size="9" fill="#166534" text-anchor="middle">MMIO map · DMA buffers (phys-contiguous) · MmioPool</text>
+
+<!-- ── PROCESS &amp; SCHEDULER COLUMN ── -->
+<rect x="463" y="140" width="455" height="335" rx="8" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1.5"/>
+<text x="690" y="160" font-family="monospace" font-size="12" font-weight="bold" fill="#451A03" text-anchor="middle">Process &amp; Scheduler</text>
+
+<rect x="473" y="168" width="435" height="44" rx="5" fill="#FDE68A" stroke="#FBBF24"/>
+<text x="690" y="186" font-family="monospace" font-size="11" font-weight="bold" fill="#451A03" text-anchor="middle">AdminProcess</text>
+<text x="690" y="200" font-family="monospace" font-size="9" fill="#78350F" text-anchor="middle">IArchEventHandler · process creation · syscall dispatch · timer tick</text>
+
+<rect x="473" y="221" width="211" height="44" rx="5" fill="#FDE68A" stroke="#FBBF24"/>
+<text x="578" y="239" font-family="monospace" font-size="10" font-weight="bold" fill="#451A03" text-anchor="middle">ProcessManager</text>
+<text x="578" y="253" font-family="monospace" font-size="9" fill="#78350F" text-anchor="middle">PID table · lifecycle</text>
+
+<rect x="693" y="221" width="215" height="44" rx="5" fill="#FDE68A" stroke="#FBBF24"/>
+<text x="800" y="239" font-family="monospace" font-size="10" font-weight="bold" fill="#451A03" text-anchor="middle">ThreadManager</text>
+<text x="800" y="253" font-family="monospace" font-size="9" fill="#78350F" text-anchor="middle">TID table · zombies · reap</text>
+
+<rect x="473" y="274" width="435" height="44" rx="5" fill="#FDE68A" stroke="#FBBF24"/>
+<text x="690" y="292" font-family="monospace" font-size="11" font-weight="bold" fill="#451A03" text-anchor="middle">Scheduler  +  ISchedulerPolicy</text>
+<text x="690" y="306" font-family="monospace" font-size="9" fill="#78350F" text-anchor="middle">per-CPU ReadyQueue · RoundRobinPolicy EMA · context switch via arch.cpu</text>
+
+<rect x="473" y="327" width="211" height="44" rx="5" fill="#FDE68A" stroke="#FBBF24"/>
+<text x="578" y="345" font-family="monospace" font-size="10" font-weight="bold" fill="#451A03" text-anchor="middle">WaitManager</text>
+<text x="578" y="359" font-family="monospace" font-size="9" fill="#78350F" text-anchor="middle">block / unblock by reason</text>
+
+<rect x="693" y="327" width="215" height="44" rx="5" fill="#FDE68A" stroke="#FBBF24"/>
+<text x="800" y="345" font-family="monospace" font-size="10" font-weight="bold" fill="#451A03" text-anchor="middle">SleepManager</text>
+<text x="800" y="359" font-family="monospace" font-size="9" fill="#78350F" text-anchor="middle">tick-based wakeup list</text>
+
+<rect x="473" y="380" width="435" height="44" rx="5" fill="#FDE68A" stroke="#FBBF24"/>
+<text x="690" y="398" font-family="monospace" font-size="11" font-weight="bold" fill="#451A03" text-anchor="middle">SyncService  +  ELF Loader</text>
+<text x="690" y="412" font-family="monospace" font-size="9" fill="#78350F" text-anchor="middle">mutex · semaphore · condvar  ·  ElfImageBuilder (new address space from ELF)</text>
+
+<!-- ── VFS &amp; IPC COLUMN ── -->
+<rect x="928" y="140" width="464" height="335" rx="8" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1.5"/>
+<text x="1160" y="160" font-family="monospace" font-size="12" font-weight="bold" fill="#2E1065" text-anchor="middle">VFS  &amp;  IPC</text>
+
+<rect x="938" y="168" width="444" height="44" rx="5" fill="#DDD6FE" stroke="#A78BFA"/>
+<text x="1160" y="186" font-family="monospace" font-size="11" font-weight="bold" fill="#2E1065" text-anchor="middle">VirtualFileSystem  /  RootNamespace</text>
+<text x="1160" y="200" font-family="monospace" font-size="9" fill="#4C1D95" text-anchor="middle">prefix split · addMount() · openAsHandle()</text>
+
+<rect x="938" y="221" width="216" height="44" rx="5" fill="#DDD6FE" stroke="#A78BFA"/>
+<text x="1046" y="239" font-family="monospace" font-size="10" font-weight="bold" fill="#2E1065" text-anchor="middle">VolumeMount  "a/"</text>
+<text x="1046" y="253" font-family="monospace" font-size="9" fill="#4C1D95" text-anchor="middle">FAT32 open / seek / read / write</text>
+
+<rect x="1163" y="221" width="219" height="44" rx="5" fill="#DDD6FE" stroke="#A78BFA"/>
+<text x="1272" y="239" font-family="monospace" font-size="10" font-weight="bold" fill="#2E1065" text-anchor="middle">DeviceNamespace  "dev/"</text>
+<text x="1272" y="253" font-family="monospace" font-size="9" fill="#4C1D95" text-anchor="middle">block/ · input/ · video/</text>
+
+<rect x="938" y="274" width="444" height="44" rx="5" fill="#DDD6FE" stroke="#A78BFA"/>
+<text x="1160" y="292" font-family="monospace" font-size="11" font-weight="bold" fill="#2E1065" text-anchor="middle">ProcessHandleTable</text>
+<text x="1160" y="306" font-family="monospace" font-size="9" fill="#4C1D95" text-anchor="middle">fd → IProcessHandleObject*  (File · Socket · DeviceHandle · ConsoleObject)</text>
+
+<rect x="938" y="327" width="444" height="44" rx="5" fill="#DDD6FE" stroke="#A78BFA"/>
+<text x="1160" y="345" font-family="monospace" font-size="11" font-weight="bold" fill="#2E1065" text-anchor="middle">SocketManager</text>
+<text x="1160" y="359" font-family="monospace" font-size="9" fill="#4C1D95" text-anchor="middle">AF_LOCAL · bind · listen · accept · connect · send / recv</text>
+
+<rect x="938" y="380" width="444" height="44" rx="5" fill="#DDD6FE" stroke="#A78BFA"/>
+<text x="1160" y="398" font-family="monospace" font-size="11" font-weight="bold" fill="#2E1065" text-anchor="middle">IpcService  +  socketpair</text>
+<text x="1160" y="412" font-family="monospace" font-size="9" fill="#4C1D95" text-anchor="middle">IPCMessage queues · no fork · no pipe · socketpair as universal channel</text>
+
+<!-- Arrows 3→4 (one per column) -->
+<line x1="230" y1="475" x2="230" y2="485" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="690" y1="475" x2="690" y2="485" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="1160" y1="475" x2="1160" y2="485" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr)"/>
+
+<!-- ═══════════════════════════════════════════════════════
+     ZONE 4 — DEVICE DISCOVERY  (y=485 → 675)
+     ═══════════════════════════════════════════════════════ -->
+<rect x="8" y="485" width="1384" height="190" rx="8" fill="#FEFCE8" stroke="#FDE047" stroke-width="1.5"/>
+<text x="18" y="503" font-family="monospace" font-size="11" font-weight="bold" fill="#713F12">Device Manager  —  Publish / Subscribe</text>
+<text x="430" y="503" font-family="monospace" font-size="9" fill="#78350F">[ installDrivers() registers all subscribers before scanBuses() fires ]</text>
+
+<!-- DeviceManager central hub -->
+<rect x="560" y="510" width="280" height="46" rx="6" fill="#FEF08A" stroke="#EAB308" stroke-width="2"/>
+<text x="700" y="530" font-family="monospace" font-size="12" font-weight="bold" fill="#713F12" text-anchor="middle">DeviceManager</text>
+<text x="700" y="547" font-family="monospace" font-size="9" fill="#78350F" text-anchor="middle">addDevice() → notifies all IDeviceSubscriber*</text>
+
+<!-- Left: bus publishers -->
+<rect x="18" y="510" width="150" height="46" rx="5" fill="#FEF08A" stroke="#CA8A04"/>
+<text x="93" y="530" font-family="monospace" font-size="10" font-weight="bold" fill="#713F12" text-anchor="middle">PCI Bus</text>
+<text x="93" y="545" font-family="monospace" font-size="9" fill="#78350F" text-anchor="middle">scan() → PciDevice</text>
+
+<rect x="180" y="510" width="150" height="46" rx="5" fill="#FEF08A" stroke="#CA8A04"/>
+<text x="255" y="530" font-family="monospace" font-size="10" font-weight="bold" fill="#713F12" text-anchor="middle">IDE Bus</text>
+<text x="255" y="545" font-family="monospace" font-size="9" fill="#78350F" text-anchor="middle">scan() → IdeRawDevice</text>
+
+<rect x="342" y="510" width="150" height="46" rx="5" fill="#FEF08A" stroke="#CA8A04"/>
+<text x="417" y="530" font-family="monospace" font-size="10" font-weight="bold" fill="#713F12" text-anchor="middle">PS/2 Bus</text>
+<text x="417" y="545" font-family="monospace" font-size="9" fill="#78350F" text-anchor="middle">keyboard · mouse</text>
+
+<!-- Right: virtual/managed devices -->
+<rect x="860" y="510" width="150" height="46" rx="5" fill="#FEF08A" stroke="#CA8A04"/>
+<text x="935" y="530" font-family="monospace" font-size="10" font-weight="bold" fill="#713F12" text-anchor="middle">RTC Clock</text>
+<text x="935" y="545" font-family="monospace" font-size="9" fill="#78350F" text-anchor="middle">ITimeProvider</text>
+
+<rect x="1025" y="510" width="160" height="46" rx="5" fill="#FEF08A" stroke="#CA8A04"/>
+<text x="1105" y="530" font-family="monospace" font-size="10" font-weight="bold" fill="#713F12" text-anchor="middle">VideoManager</text>
+<text x="1105" y="545" font-family="monospace" font-size="9" fill="#78350F" text-anchor="middle">primary IVideoDevice</text>
+
+<rect x="1200" y="510" width="192" height="46" rx="5" fill="#FEF08A" stroke="#CA8A04"/>
+<text x="1296" y="530" font-family="monospace" font-size="10" font-weight="bold" fill="#713F12" text-anchor="middle">InputManager</text>
+<text x="1296" y="545" font-family="monospace" font-size="9" fill="#78350F" text-anchor="middle">keyboard / mouse events</text>
+
+<!-- Storage driver chain (depth-first pub-sub) -->
+<rect x="18" y="568" width="128" height="38" rx="4" fill="#FEF9C3" stroke="#CA8A04"/>
+<text x="82" y="584" font-family="monospace" font-size="9" font-weight="bold" fill="#713F12" text-anchor="middle">IdeDiskDriver</text>
+<text x="82" y="598" font-family="monospace" font-size="8" fill="#78350F" text-anchor="middle">IDeviceSubscriber</text>
+<text x="153" y="589" font-family="monospace" font-size="13" fill="#B45309">→</text>
+
+<rect x="161" y="568" width="130" height="38" rx="4" fill="#FEF9C3" stroke="#CA8A04"/>
+<text x="226" y="584" font-family="monospace" font-size="9" font-weight="bold" fill="#713F12" text-anchor="middle">IdeDiskDevice</text>
+<text x="226" y="598" font-family="monospace" font-size="8" fill="#78350F" text-anchor="middle">IBlockDevice</text>
+<text x="298" y="589" font-family="monospace" font-size="13" fill="#B45309">→</text>
+
+<rect x="306" y="568" width="135" height="38" rx="4" fill="#FEF9C3" stroke="#CA8A04"/>
+<text x="373" y="584" font-family="monospace" font-size="9" font-weight="bold" fill="#713F12" text-anchor="middle">BlockCacheDevice</text>
+<text x="373" y="598" font-family="monospace" font-size="8" fill="#78350F" text-anchor="middle">read cache layer</text>
+<text x="448" y="589" font-family="monospace" font-size="13" fill="#B45309">→</text>
+
+<rect x="456" y="568" width="130" height="38" rx="4" fill="#FEF9C3" stroke="#CA8A04"/>
+<text x="521" y="584" font-family="monospace" font-size="9" font-weight="bold" fill="#713F12" text-anchor="middle">PartitionManager</text>
+<text x="521" y="598" font-family="monospace" font-size="8" fill="#78350F" text-anchor="middle">reads MBR</text>
+<text x="593" y="589" font-family="monospace" font-size="13" fill="#B45309">→</text>
+
+<rect x="601" y="568" width="130" height="38" rx="4" fill="#FEF9C3" stroke="#CA8A04"/>
+<text x="666" y="584" font-family="monospace" font-size="9" font-weight="bold" fill="#713F12" text-anchor="middle">FatFileSystem</text>
+<text x="666" y="598" font-family="monospace" font-size="8" fill="#78350F" text-anchor="middle">FAT32 / BPB probe</text>
+<text x="738" y="589" font-family="monospace" font-size="13" fill="#B45309">→</text>
+
+<rect x="746" y="568" width="150" height="38" rx="4" fill="#FEF9C3" stroke="#CA8A04"/>
+<text x="821" y="584" font-family="monospace" font-size="9" font-weight="bold" fill="#713F12" text-anchor="middle">VolumeMount  "a/"</text>
+<text x="821" y="598" font-family="monospace" font-size="8" fill="#78350F" text-anchor="middle">→ VFS::addMount()</text>
+
+<!-- PS/2 + VGA driver chain -->
+<rect x="920" y="568" width="145" height="38" rx="4" fill="#FEF9C3" stroke="#CA8A04"/>
+<text x="992" y="584" font-family="monospace" font-size="9" font-weight="bold" fill="#713F12" text-anchor="middle">PS2KeyboardDriver</text>
+<text x="992" y="598" font-family="monospace" font-size="8" fill="#78350F" text-anchor="middle">→ PS2KeyboardDevice</text>
+
+<rect x="1078" y="568" width="140" height="38" rx="4" fill="#FEF9C3" stroke="#CA8A04"/>
+<text x="1148" y="584" font-family="monospace" font-size="9" font-weight="bold" fill="#713F12" text-anchor="middle">PS2MouseDriver</text>
+<text x="1148" y="598" font-family="monospace" font-size="8" fill="#78350F" text-anchor="middle">→ PS2MouseDevice</text>
+
+<rect x="1232" y="568" width="160" height="38" rx="4" fill="#FEF9C3" stroke="#CA8A04"/>
+<text x="1312" y="584" font-family="monospace" font-size="9" font-weight="bold" fill="#713F12" text-anchor="middle">BxVgaDriver</text>
+<text x="1312" y="598" font-family="monospace" font-size="8" fill="#78350F" text-anchor="middle">PCI → BochsVgaDevice</text>
+
+<!-- Chain annotation -->
+<text x="18" y="646" font-family="monospace" font-size="9" fill="#92400E" font-style="italic">↑  Each step fires via addDevice() → all IDeviceSubscriber* notified → queryInterface(IID_*) decides match → new device published → next subscriber triggered (depth-first)</text>
+
+<!-- Arrow 4→5 -->
+<line x1="700" y1="675" x2="700" y2="685" stroke="#6B7280" stroke-width="2" marker-end="url(#arr)"/>
+
+<!-- ═══════════════════════════════════════════════════════
+     ZONE 5 — ARCHITECTURE CONTRACTS  (y=685 → 753)
+     ═══════════════════════════════════════════════════════ -->
+<rect x="8" y="685" width="1384" height="68" rx="8" fill="#FCE7F3" stroke="#F9A8D4" stroke-width="1.5"/>
+<text x="18" y="703" font-family="monospace" font-size="11" font-weight="bold" fill="#831843">Architecture Contracts  (src/kernel/architecture/*.h)  ←  archBootstrap()  wires x86 implementations here</text>
+
+<rect x="10" y="709" width="169" height="36" rx="4" fill="#FBCFE8" stroke="#EC4899"/>
+<text x="94" y="731" font-family="monospace" font-size="10" font-weight="bold" fill="#831843" text-anchor="middle">IArchIO</text>
+
+<rect x="183" y="709" width="169" height="36" rx="4" fill="#FBCFE8" stroke="#EC4899"/>
+<text x="267" y="731" font-family="monospace" font-size="10" font-weight="bold" fill="#831843" text-anchor="middle">IArchInterrupt</text>
+
+<rect x="356" y="709" width="169" height="36" rx="4" fill="#FBCFE8" stroke="#EC4899"/>
+<text x="440" y="731" font-family="monospace" font-size="10" font-weight="bold" fill="#831843" text-anchor="middle">IArchVirtualMemory</text>
+
+<rect x="529" y="709" width="169" height="36" rx="4" fill="#FBCFE8" stroke="#EC4899"/>
+<text x="613" y="731" font-family="monospace" font-size="10" font-weight="bold" fill="#831843" text-anchor="middle">IArchCPU</text>
+
+<rect x="702" y="709" width="169" height="36" rx="4" fill="#FBCFE8" stroke="#EC4899"/>
+<text x="786" y="731" font-family="monospace" font-size="10" font-weight="bold" fill="#831843" text-anchor="middle">IArchEventHandler</text>
+
+<rect x="875" y="709" width="169" height="36" rx="4" fill="#FBCFE8" stroke="#EC4899"/>
+<text x="959" y="731" font-family="monospace" font-size="10" font-weight="bold" fill="#831843" text-anchor="middle">IArchDebug</text>
+
+<rect x="1048" y="709" width="169" height="36" rx="4" fill="#FBCFE8" stroke="#EC4899"/>
+<text x="1132" y="731" font-family="monospace" font-size="10" font-weight="bold" fill="#831843" text-anchor="middle">IArchAtomic</text>
+
+<rect x="1221" y="709" width="169" height="36" rx="4" fill="#FBCFE8" stroke="#EC4899"/>
+<text x="1305" y="731" font-family="monospace" font-size="10" font-weight="bold" fill="#831843" text-anchor="middle">IMemoryMapProvider</text>
+
+<!-- Arrow 5→6 -->
+<line x1="700" y1="753" x2="700" y2="763" stroke="#6B7280" stroke-width="2" marker-end="url(#arr)"/>
+
+<!-- ═══════════════════════════════════════════════════════
+     ZONE 6 — x86 IMPLEMENTATIONS  (y=763 → 831)
+     ═══════════════════════════════════════════════════════ -->
+<rect x="8" y="763" width="1384" height="68" rx="8" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.5"/>
+<text x="18" y="781" font-family="monospace" font-size="11" font-weight="bold" fill="#7F1D1D">x86 Implementations  (src/kernel/architecture/x86/)  —  X86Components singleton</text>
+
+<rect x="10" y="787" width="169" height="36" rx="4" fill="#FECACA" stroke="#F87171"/>
+<text x="94" y="809" font-family="monospace" font-size="10" font-weight="bold" fill="#7F1D1D" text-anchor="middle">Io  (in / out)</text>
+
+<rect x="183" y="787" width="169" height="36" rx="4" fill="#FECACA" stroke="#F87171"/>
+<text x="267" y="809" font-family="monospace" font-size="10" font-weight="bold" fill="#7F1D1D" text-anchor="middle">IntHandler / LAPIC</text>
+
+<rect x="356" y="787" width="169" height="36" rx="4" fill="#FECACA" stroke="#F87171"/>
+<text x="440" y="809" font-family="monospace" font-size="10" font-weight="bold" fill="#7F1D1D" text-anchor="middle">VirtualMemoryX86</text>
+
+<rect x="529" y="787" width="169" height="36" rx="4" fill="#FECACA" stroke="#F87171"/>
+<text x="613" y="809" font-family="monospace" font-size="10" font-weight="bold" fill="#7F1D1D" text-anchor="middle">X86Cpu / GDT / TSS</text>
+
+<rect x="702" y="787" width="169" height="36" rx="4" fill="#FECACA" stroke="#F87171"/>
+<text x="786" y="809" font-family="monospace" font-size="10" font-weight="bold" fill="#7F1D1D" text-anchor="middle">AdminProcess *</text>
+
+<rect x="875" y="787" width="169" height="36" rx="4" fill="#FECACA" stroke="#F87171"/>
+<text x="959" y="809" font-family="monospace" font-size="10" font-weight="bold" fill="#7F1D1D" text-anchor="middle">X86Debug</text>
+
+<rect x="1048" y="787" width="169" height="36" rx="4" fill="#FECACA" stroke="#F87171"/>
+<text x="1132" y="809" font-family="monospace" font-size="10" font-weight="bold" fill="#7F1D1D" text-anchor="middle">Atomic  (lock xchg)</text>
+
+<rect x="1221" y="787" width="169" height="36" rx="4" fill="#FECACA" stroke="#F87171"/>
+<text x="1305" y="809" font-family="monospace" font-size="10" font-weight="bold" fill="#7F1D1D" text-anchor="middle">E820 MemoryMap</text>
+
+<!-- Arrow 6→7 -->
+<line x1="700" y1="831" x2="700" y2="841" stroke="#6B7280" stroke-width="2" marker-end="url(#arr)"/>
+
+<!-- ═══════════════════════════════════════════════════════
+     ZONE 7 — HARDWARE  (y=841 → 889)
+     ═══════════════════════════════════════════════════════ -->
+<rect x="8" y="841" width="1384" height="48" rx="8" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1.5"/>
+<text x="700" y="870" font-family="monospace" font-size="13" font-weight="bold" fill="#374151" text-anchor="middle">Hardware  /  QEMU  /  Bochs</text>
+
+<!-- ═══════════════════════════════════════════════════════
+     LEGEND  (y=899 → 932)
+     ═══════════════════════════════════════════════════════ -->
+<rect x="8" y="899" width="1384" height="33" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="18" y="916" font-family="monospace" font-size="9" fill="#475569">■ Memory (green)  ■ Process/Scheduler (amber)  ■ VFS/IPC (purple)  ■ Device Layer (yellow)  ■ Arch Contracts (rose)  ■ x86 Implementations (red)</text>
+<text x="18" y="928" font-family="monospace" font-size="9" fill="#64748B">* AdminProcess implements IArchEventHandler — wired by kernel.cc after initialization, not by archBootstrap()   |   mkfreeOS github.com/ramonmayedo/mkfreeOS</text>
+
+</svg>

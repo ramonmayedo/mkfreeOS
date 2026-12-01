@@ -50,6 +50,27 @@ mkfreeOS is a bare-metal OS built without relying on any existing OS or standard
               Hardware / QEMU / Bochs
 ```
 
+## Future direction — AI-driven policy modules
+
+The contract-based architecture opens an interesting direction beyond
+hardware portability. Because kernel policies (scheduling, memory reclaim,
+I/O prioritization) are expressed as pure virtual interfaces rather than
+hard-coded algorithms, they are hot-swappable at runtime.
+
+The scheduler exposes `ISchedulerPolicy` — an interface that receives
+per-thread lifecycle events (`onCreate`, `onActivate`, `onTick`). An AI
+module implementing this interface could observe thread behavior across
+activations and make preemption decisions without touching the scheduler
+infrastructure. Similarly, `IArchVirtualMemory::walkAddressSpace()` exposes
+page table traversal via a visitor — a monitoring module could inspect
+memory access patterns non-invasively.
+
+The long-term goal is to allow an AI agent running in a privileged
+user-space process to plug into these interfaces over a shared memory
+channel and influence kernel policy at runtime — without being part of
+the kernel itself. The interface boundaries are already in the right
+places; the runtime bridge is the next step.
+
 ## Repository layout
 
 ```
