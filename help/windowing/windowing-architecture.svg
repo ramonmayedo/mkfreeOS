@@ -1,0 +1,279 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+<defs>
+  <marker id="arr" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#6B7280"/>
+  </marker>
+  <marker id="arramb" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#B45309"/>
+  </marker>
+</defs>
+
+<!-- ===== Zone backgrounds ===== -->
+<rect x="10" y="10"  width="1380" height="65"  rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="10" y="85"  width="1380" height="190" rx="6" fill="#DCFCE7" stroke="#6EE7B7" stroke-width="1.5"/>
+<rect x="10" y="285" width="1380" height="150" rx="6" fill="#F3E8FF" stroke="#C084FC" stroke-width="1.5"/>
+<rect x="10" y="448" width="1380" height="152" rx="6" fill="#FFEDD5" stroke="#FB923C" stroke-width="1.5"/>
+<rect x="10" y="610" width="1380" height="65"  rx="6" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1.5"/>
+
+<!-- ===== Zone labels ===== -->
+<text x="22" y="27"  font-family="monospace" font-size="11" fill="#1D4ED8" font-weight="bold">APPLICATIONS</text>
+<text x="22" y="100" font-family="monospace" font-size="11" fill="#065F46" font-weight="bold">PORTABLE CORE — no OS knowledge</text>
+<text x="22" y="300" font-family="monospace" font-size="11" fill="#6B21A8" font-weight="bold">INTERFACE CONTRACTS (abstract — OS-independent)</text>
+<text x="22" y="463" font-family="monospace" font-size="11" fill="#9A3412" font-weight="bold">mkfreeOS IMPLEMENTATIONS  (src/userland/gui/)</text>
+<text x="22" y="625" font-family="monospace" font-size="11" fill="#374151" font-weight="bold">HARDWARE / OS PRIMITIVES</text>
+
+<!-- ===== ZONE 1 · Applications ===== -->
+<rect x="145" y="18" width="140" height="38" rx="4" fill="#93C5FD" stroke="#2563EB" stroke-width="1"/>
+<text x="215" y="34"  font-family="monospace" font-size="12" fill="#1E3A5F" text-anchor="middle" font-weight="bold">notepad</text>
+<text x="215" y="49"  font-family="monospace" font-size="10" fill="#374151" text-anchor="middle">GUI app</text>
+
+<rect x="305" y="18" width="150" height="38" rx="4" fill="#93C5FD" stroke="#2563EB" stroke-width="1"/>
+<text x="380" y="34"  font-family="monospace" font-size="12" fill="#1E3A5F" text-anchor="middle" font-weight="bold">fileExplorer</text>
+<text x="380" y="49"  font-family="monospace" font-size="10" fill="#374151" text-anchor="middle">GUI app</text>
+
+<rect x="475" y="18" width="140" height="38" rx="4" fill="#93C5FD" stroke="#2563EB" stroke-width="1"/>
+<text x="545" y="34"  font-family="monospace" font-size="12" fill="#1E3A5F" text-anchor="middle" font-weight="bold">terminal_w</text>
+<text x="545" y="49"  font-family="monospace" font-size="10" fill="#374151" text-anchor="middle">GUI app</text>
+
+<text x="800" y="40" font-family="monospace" font-size="11" fill="#374151" text-anchor="middle">any process · uses GClient / libgui · no OS knowledge required</text>
+
+<!-- ===== ZONE 2 · Portable core ===== -->
+
+<!-- CLIENT sub-box -->
+<rect x="20"  y="92" width="430" height="175" rx="5" fill="#BBF7D0" stroke="#059669" stroke-width="1.5"/>
+<text x="235" y="109" font-family="monospace" font-size="12" fill="#065F46" text-anchor="middle" font-weight="bold">CLIENT CORE</text>
+
+<rect x="30"  y="116" width="196" height="52" rx="4" fill="#6EE7B7" stroke="#047857" stroke-width="1"/>
+<text x="128" y="134" font-family="monospace" font-size="11" fill="#064E3B" text-anchor="middle" font-weight="bold">GClient / CClient</text>
+<text x="128" y="148" font-family="monospace" font-size="10" fill="#065F46" text-anchor="middle">connect · handshake · event loop</text>
+<text x="128" y="161" font-family="monospace" font-size="10" fill="#065F46" text-anchor="middle">createWindow · swapBuffer</text>
+
+<rect x="237" y="116" width="200" height="52" rx="4" fill="#6EE7B7" stroke="#047857" stroke-width="1"/>
+<text x="337" y="134" font-family="monospace" font-size="11" fill="#064E3B" text-anchor="middle" font-weight="bold">CWindow · WindowSurface</text>
+<text x="337" y="148" font-family="monospace" font-size="10" fill="#065F46" text-anchor="middle">window handle · ARGB pixel buffer</text>
+<text x="337" y="161" font-family="monospace" font-size="10" fill="#065F46" text-anchor="middle">double-buffer  slot[0] / slot[1]</text>
+
+<rect x="30"  y="176" width="407" height="84" rx="4" fill="#A7F3D0" stroke="#059669" stroke-width="1"/>
+<text x="233" y="195" font-family="monospace" font-size="10" fill="#064E3B" text-anchor="middle">Only knows: IClientTransport · IClientShmService · IClientRuntime</text>
+<text x="233" y="210" font-family="monospace" font-size="10" fill="#065F46" text-anchor="middle">does NOT know: sockets · shmget · pthreads · any OS API</text>
+<text x="233" y="228" font-family="monospace" font-size="10" fill="#047857" text-anchor="middle" font-style="italic">portable — same code runs on mkfreeOS, Linux, Windows, bare metal</text>
+<text x="233" y="250" font-family="monospace" font-size="10" fill="#047857" text-anchor="middle" font-weight="bold">↑ pixels via SHM   ↕ commands &amp; events via socket</text>
+
+<!-- PROTOCOL center box -->
+<rect x="462" y="92" width="476" height="175" rx="5" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.5"/>
+<text x="700" y="109" font-family="monospace" font-size="12" fill="#78350F" text-anchor="middle" font-weight="bold">mkfree wire protocol  (mkfreewire.h)</text>
+
+<rect x="472" y="116" width="456" height="40" rx="4" fill="#FDE68A" stroke="#D97706" stroke-width="1"/>
+<text x="700" y="132" font-family="monospace" font-size="11" fill="#78350F" text-anchor="middle" font-weight="bold">mkfree_msg  { mtype, p1, p2 }  +  payload bytes</text>
+<text x="700" y="148" font-family="monospace" font-size="10" fill="#92400E" text-anchor="middle">completely portable — just integers and byte arrays, no OS types</text>
+
+<rect x="472" y="164" width="143" height="42" rx="4" fill="#FDE68A" stroke="#D97706" stroke-width="1"/>
+<text x="543" y="180" font-family="monospace" font-size="10" fill="#78350F" text-anchor="middle" font-weight="bold">eCommandServer</text>
+<text x="543" y="194" font-family="monospace" font-size="9"  fill="#92400E" text-anchor="middle">csCreateObject  esEvent…</text>
+
+<rect x="625" y="164" width="143" height="42" rx="4" fill="#FDE68A" stroke="#D97706" stroke-width="1"/>
+<text x="696" y="180" font-family="monospace" font-size="10" fill="#78350F" text-anchor="middle" font-weight="bold">eWindowOpcode</text>
+<text x="696" y="194" font-family="monospace" font-size="9"  fill="#92400E" text-anchor="middle">SHOW  SWAP_BUFFER…</text>
+
+<rect x="778" y="164" width="143" height="42" rx="4" fill="#FDE68A" stroke="#D97706" stroke-width="1"/>
+<text x="849" y="180" font-family="monospace" font-size="10" fill="#78350F" text-anchor="middle" font-weight="bold">eEventKind</text>
+<text x="849" y="194" font-family="monospace" font-size="9"  fill="#92400E" text-anchor="middle">CLICK  KEY  RESIZE…</text>
+
+<rect x="472" y="214" width="456" height="46" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+<text x="700" y="230" font-family="monospace" font-size="10" fill="#78350F" text-anchor="middle">Channel 1 · socket  →  commands, events, handshake</text>
+<text x="700" y="244" font-family="monospace" font-size="10" fill="#78350F" text-anchor="middle">Channel 2 · SHM     →  ARGB pixel data  (ShmWindowHeader + 2 slots)</text>
+
+<!-- Protocol arrows left ↔ right -->
+<line x1="451" y1="185" x2="471" y2="185" stroke="#B45309" stroke-width="2" marker-end="url(#arramb)"/>
+<line x1="937" y1="185" x2="950" y2="185" stroke="#B45309" stroke-width="2" marker-end="url(#arramb)"/>
+<text x="457" y="180" font-family="monospace" font-size="9" fill="#B45309">▶</text>
+<text x="944" y="180" font-family="monospace" font-size="9" fill="#B45309">▶</text>
+
+<!-- SERVER sub-box -->
+<rect x="950"  y="92" width="430" height="175" rx="5" fill="#BBF7D0" stroke="#059669" stroke-width="1.5"/>
+<text x="1165" y="109" font-family="monospace" font-size="12" fill="#065F46" text-anchor="middle" font-weight="bold">SERVER CORE</text>
+
+<rect x="960"  y="116" width="196" height="52" rx="4" fill="#6EE7B7" stroke="#047857" stroke-width="1"/>
+<text x="1058" y="134" font-family="monospace" font-size="11" fill="#064E3B" text-anchor="middle" font-weight="bold">WindowServer</text>
+<text x="1058" y="148" font-family="monospace" font-size="10" fill="#065F46" text-anchor="middle">event loop · dispatch</text>
+<text x="1058" y="161" font-family="monospace" font-size="10" fill="#065F46" text-anchor="middle">WindowService · Composer</text>
+
+<rect x="1167" y="116" width="200" height="52" rx="4" fill="#6EE7B7" stroke="#047857" stroke-width="1"/>
+<text x="1267" y="134" font-family="monospace" font-size="11" fill="#064E3B" text-anchor="middle" font-weight="bold">EventQueue · HandleTable</text>
+<text x="1267" y="148" font-family="monospace" font-size="10" fill="#065F46" text-anchor="middle">IEvent* FIFO · per-client objects</text>
+<text x="1267" y="161" font-family="monospace" font-size="10" fill="#065F46" text-anchor="middle">OutputQueue · TimerServer</text>
+
+<rect x="960"  y="176" width="407" height="84" rx="4" fill="#A7F3D0" stroke="#059669" stroke-width="1"/>
+<text x="1163" y="195" font-family="monospace" font-size="10" fill="#064E3B" text-anchor="middle">Only knows: IWindowTransport · IVideoOutput · ISynchronization</text>
+<text x="1163" y="210" font-family="monospace" font-size="10" fill="#065F46" text-anchor="middle">ISharedMemoryService · IApplicationLauncher · IWindowProtocol</text>
+<text x="1163" y="228" font-family="monospace" font-size="10" fill="#047857" text-anchor="middle" font-style="italic">portable — same code runs on mkfreeOS, Linux, Windows, bare metal</text>
+<text x="1163" y="250" font-family="monospace" font-size="10" fill="#047857" text-anchor="middle" font-weight="bold">↑ pixels via SHM   ↕ commands &amp; events via socket</text>
+
+<!-- ===== ZONE 3 · Interface contracts ===== -->
+
+<!-- Client interfaces -->
+<rect x="20"  y="292" width="430" height="135" rx="5" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/>
+<text x="235" y="309" font-family="monospace" font-size="11" fill="#5B21B6" text-anchor="middle" font-weight="bold">Client interfaces</text>
+
+<rect x="30"  y="315" width="128" height="50" rx="4" fill="#DDD6FE" stroke="#7C3AED" stroke-width="1"/>
+<text x="94"  y="332" font-family="monospace" font-size="10" fill="#4C1D95" text-anchor="middle" font-weight="bold">IClientTransport</text>
+<text x="94"  y="346" font-family="monospace" font-size="9"  fill="#5B21B6" text-anchor="middle">send · recv</text>
+<text x="94"  y="358" font-family="monospace" font-size="9"  fill="#6D28D9" text-anchor="middle">available · fd · close</text>
+
+<rect x="168" y="315" width="128" height="50" rx="4" fill="#DDD6FE" stroke="#7C3AED" stroke-width="1"/>
+<text x="232" y="332" font-family="monospace" font-size="10" fill="#4C1D95" text-anchor="middle" font-weight="bold">IClientShmService</text>
+<text x="232" y="346" font-family="monospace" font-size="9"  fill="#5B21B6" text-anchor="middle">create(bytes)</text>
+<text x="232" y="358" font-family="monospace" font-size="9"  fill="#6D28D9" text-anchor="middle">attach(key)</text>
+
+<rect x="306" y="315" width="132" height="50" rx="4" fill="#DDD6FE" stroke="#7C3AED" stroke-width="1"/>
+<text x="372" y="332" font-family="monospace" font-size="10" fill="#4C1D95" text-anchor="middle" font-weight="bold">IClientRuntime</text>
+<text x="372" y="346" font-family="monospace" font-size="9"  fill="#5B21B6" text-anchor="middle">spawnDetached</text>
+<text x="372" y="358" font-family="monospace" font-size="9"  fill="#6D28D9" text-anchor="middle">post · drainTasks</text>
+
+<rect x="30"  y="373" width="407" height="47" rx="4" fill="#C4B5FD" stroke="#7C3AED" stroke-width="1"/>
+<text x="233" y="390" font-family="monospace" font-size="10" fill="#3730A3" text-anchor="middle">Pure virtual — zero OS calls, zero implementation</text>
+<text x="233" y="407" font-family="monospace" font-size="10" fill="#4338CA" text-anchor="middle">Implement once per platform/transport → entire client works</text>
+
+<!-- Server interfaces -->
+<rect x="462" y="292" width="918" height="135" rx="5" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/>
+<text x="921" y="309" font-family="monospace" font-size="11" fill="#5B21B6" text-anchor="middle" font-weight="bold">Server interfaces</text>
+
+<rect x="472" y="315" width="167" height="50" rx="4" fill="#DDD6FE" stroke="#7C3AED" stroke-width="1"/>
+<text x="555" y="332" font-family="monospace" font-size="10" fill="#4C1D95" text-anchor="middle" font-weight="bold">IWindowTransport</text>
+<text x="555" y="346" font-family="monospace" font-size="9"  fill="#5B21B6" text-anchor="middle">listenAt · acceptOne</text>
+<text x="555" y="358" font-family="monospace" font-size="9"  fill="#6D28D9" text-anchor="middle">send · recv · close</text>
+
+<rect x="649" y="315" width="150" height="50" rx="4" fill="#DDD6FE" stroke="#7C3AED" stroke-width="1"/>
+<text x="724" y="332" font-family="monospace" font-size="10" fill="#4C1D95" text-anchor="middle" font-weight="bold">IVideoOutput</text>
+<text x="724" y="346" font-family="monospace" font-size="9"  fill="#5B21B6" text-anchor="middle">setMode(w,h,bpp)</text>
+<text x="724" y="358" font-family="monospace" font-size="9"  fill="#6D28D9" text-anchor="middle">present(buf, area)</text>
+
+<rect x="809" y="315" width="167" height="50" rx="4" fill="#DDD6FE" stroke="#7C3AED" stroke-width="1"/>
+<text x="892" y="332" font-family="monospace" font-size="10" fill="#4C1D95" text-anchor="middle" font-weight="bold">ISynchronization</text>
+<text x="892" y="346" font-family="monospace" font-size="9"  fill="#5B21B6" text-anchor="middle">createMutex</text>
+<text x="892" y="358" font-family="monospace" font-size="9"  fill="#6D28D9" text-anchor="middle">createSemaphore · spawn</text>
+
+<rect x="986" y="315" width="192" height="50" rx="4" fill="#DDD6FE" stroke="#7C3AED" stroke-width="1"/>
+<text x="1082" y="332" font-family="monospace" font-size="10" fill="#4C1D95" text-anchor="middle" font-weight="bold">ISharedMemoryService</text>
+<text x="1082" y="346" font-family="monospace" font-size="9"  fill="#5B21B6" text-anchor="middle">create(bytes)</text>
+<text x="1082" y="358" font-family="monospace" font-size="9"  fill="#6D28D9" text-anchor="middle">attach(key) · destroy</text>
+
+<rect x="1188" y="315" width="182" height="50" rx="4" fill="#DDD6FE" stroke="#7C3AED" stroke-width="1"/>
+<text x="1279" y="332" font-family="monospace" font-size="10" fill="#4C1D95" text-anchor="middle" font-weight="bold">IApplicationLauncher</text>
+<text x="1279" y="346" font-family="monospace" font-size="9"  fill="#5B21B6" text-anchor="middle">launch(path, argv)</text>
+<text x="1279" y="358" font-family="monospace" font-size="9"  fill="#6D28D9" text-anchor="middle">spawn new process</text>
+
+<rect x="472" y="373" width="897" height="47" rx="4" fill="#C4B5FD" stroke="#7C3AED" stroke-width="1"/>
+<text x="920"  y="390" font-family="monospace" font-size="10" fill="#3730A3" text-anchor="middle">Pure virtual — zero OS calls, zero implementation</text>
+<text x="920"  y="407" font-family="monospace" font-size="10" fill="#4338CA" text-anchor="middle">Implement once per platform → entire server works without changes</text>
+
+<!-- ===== Platform boundary ===== -->
+<line x1="10" y1="439" x2="1390" y2="439" stroke="#374151" stroke-width="2" stroke-dasharray="10,5"/>
+<text x="700" y="446" font-family="monospace" font-size="10" fill="#374151" text-anchor="middle">─── platform boundary ───  above: portable  ·  below: OS-specific ───</text>
+
+<!-- ===== ZONE 4 · mkfreeOS implementations ===== -->
+
+<!-- Client impls -->
+<rect x="20"  y="455" width="430" height="137" rx="5" fill="#FED7AA" stroke="#EA580C" stroke-width="1.5"/>
+<text x="235" y="472" font-family="monospace" font-size="11" fill="#7C2D12" text-anchor="middle" font-weight="bold">mkfreeOS · client implementations</text>
+
+<rect x="30"  y="479" width="196" height="52" rx="4" fill="#FCA5A5" stroke="#DC2626" stroke-width="1"/>
+<text x="128" y="496" font-family="monospace" font-size="10" fill="#7F1D1D" text-anchor="middle" font-weight="bold">LocalClientTransport</text>
+<text x="128" y="510" font-family="monospace" font-size="9"  fill="#991B1B" text-anchor="middle">connect("/svc/windowserver")</text>
+<text x="128" y="523" font-family="monospace" font-size="9"  fill="#B91C1C" text-anchor="middle">AF_LOCAL socket</text>
+
+<rect x="237" y="479" width="200" height="52" rx="4" fill="#FCA5A5" stroke="#DC2626" stroke-width="1"/>
+<text x="337" y="496" font-family="monospace" font-size="10" fill="#7F1D1D" text-anchor="middle" font-weight="bold">SystemVClientShmService</text>
+<text x="337" y="510" font-family="monospace" font-size="9"  fill="#991B1B" text-anchor="middle">shmget · shmat · shmdt</text>
+<text x="337" y="523" font-family="monospace" font-size="9"  fill="#B91C1C" text-anchor="middle">System V IPC</text>
+
+<rect x="30"  y="539" width="407" height="46" rx="4" fill="#FDBA74" stroke="#EA580C" stroke-width="1"/>
+<text x="233" y="557" font-family="monospace" font-size="10" fill="#7C2D12" text-anchor="middle">PosixClientRuntime — pthread_create + pthread_detach</text>
+<text x="233" y="572" font-family="monospace" font-size="10" fill="#9A3412" text-anchor="middle">spawnDetached · post · drainTasks via task queue</text>
+
+<!-- Server impls -->
+<rect x="462" y="455" width="918" height="137" rx="5" fill="#FED7AA" stroke="#EA580C" stroke-width="1.5"/>
+<text x="921" y="472" font-family="monospace" font-size="11" fill="#7C2D12" text-anchor="middle" font-weight="bold">mkfreeOS · server implementations  (src/userland/gui/windowserver/)</text>
+
+<rect x="472" y="479" width="162" height="52" rx="4" fill="#FCA5A5" stroke="#DC2626" stroke-width="1"/>
+<text x="553" y="496" font-family="monospace" font-size="10" fill="#7F1D1D" text-anchor="middle" font-weight="bold">LocalSocketTransport</text>
+<text x="553" y="510" font-family="monospace" font-size="9"  fill="#991B1B" text-anchor="middle">bind /svc/windowserver</text>
+<text x="553" y="523" font-family="monospace" font-size="9"  fill="#B91C1C" text-anchor="middle">listen · accept</text>
+
+<rect x="644" y="479" width="155" height="52" rx="4" fill="#FCA5A5" stroke="#DC2626" stroke-width="1"/>
+<text x="721" y="496" font-family="monospace" font-size="10" fill="#7F1D1D" text-anchor="middle" font-weight="bold">PrimaryVideoOutput</text>
+<text x="721" y="510" font-family="monospace" font-size="9"  fill="#991B1B" text-anchor="middle">dev/video/primary0</text>
+<text x="721" y="523" font-family="monospace" font-size="9"  fill="#B91C1C" text-anchor="middle">ioctl VIDEO_PAINT_AREA</text>
+
+<rect x="809" y="479" width="165" height="52" rx="4" fill="#FCA5A5" stroke="#DC2626" stroke-width="1"/>
+<text x="891" y="496" font-family="monospace" font-size="10" fill="#7F1D1D" text-anchor="middle" font-weight="bold">PosixSynchronization</text>
+<text x="891" y="510" font-family="monospace" font-size="9"  fill="#991B1B" text-anchor="middle">pthread_mutex_t</text>
+<text x="891" y="523" font-family="monospace" font-size="9"  fill="#B91C1C" text-anchor="middle">sem_t · pthread_create</text>
+
+<rect x="984" y="479" width="183" height="52" rx="4" fill="#FCA5A5" stroke="#DC2626" stroke-width="1"/>
+<text x="1075" y="496" font-family="monospace" font-size="10" fill="#7F1D1D" text-anchor="middle" font-weight="bold">SystemVSharedMemory</text>
+<text x="1075" y="510" font-family="monospace" font-size="9"  fill="#991B1B" text-anchor="middle">shmget · shmat · shmdt</text>
+<text x="1075" y="523" font-family="monospace" font-size="9"  fill="#B91C1C" text-anchor="middle">shmctl IPC_RMID</text>
+
+<rect x="1177" y="479" width="193" height="52" rx="4" fill="#FCA5A5" stroke="#DC2626" stroke-width="1"/>
+<text x="1273" y="493" font-family="monospace" font-size="10" fill="#7F1D1D" text-anchor="middle" font-weight="bold">PosixApplicationLauncher</text>
+<text x="1273" y="507" font-family="monospace" font-size="9"  fill="#991B1B" text-anchor="middle">pthread_create + execv()</text>
+<text x="1273" y="520" font-family="monospace" font-size="9"  fill="#B91C1C" text-anchor="middle">EventServer: dev/input/*</text>
+
+<rect x="472" y="539" width="897" height="46" rx="4" fill="#FDBA74" stroke="#EA580C" stroke-width="1"/>
+<text x="920"  y="557" font-family="monospace" font-size="10" fill="#7C2D12" text-anchor="middle">All injected at construction (composition root in main())</text>
+<text x="920"  y="572" font-family="monospace" font-size="10" fill="#9A3412" text-anchor="middle">Swap any implementation without touching the portable core</text>
+
+<!-- ===== ZONE 5 · Hardware ===== -->
+<rect x="30"   y="618" width="230" height="48" rx="4" fill="#D1D5DB" stroke="#6B7280" stroke-width="1"/>
+<text x="145"  y="637" font-family="monospace" font-size="10" fill="#111827" text-anchor="middle" font-weight="bold">AF_LOCAL socket</text>
+<text x="145"  y="651" font-family="monospace" font-size="9"  fill="#374151" text-anchor="middle">/svc/windowserver</text>
+
+<rect x="275"  y="618" width="250" height="48" rx="4" fill="#D1D5DB" stroke="#6B7280" stroke-width="1"/>
+<text x="400"  y="637" font-family="monospace" font-size="10" fill="#111827" text-anchor="middle" font-weight="bold">System V IPC</text>
+<text x="400"  y="651" font-family="monospace" font-size="9"  fill="#374151" text-anchor="middle">shmget / shmat / shmdt</text>
+
+<rect x="540"  y="618" width="260" height="48" rx="4" fill="#D1D5DB" stroke="#6B7280" stroke-width="1"/>
+<text x="670"  y="637" font-family="monospace" font-size="10" fill="#111827" text-anchor="middle" font-weight="bold">pthreads + semaphores</text>
+<text x="670"  y="651" font-family="monospace" font-size="9"  fill="#374151" text-anchor="middle">pthread_mutex · sem_t</text>
+
+<rect x="815"  y="618" width="260" height="48" rx="4" fill="#D1D5DB" stroke="#6B7280" stroke-width="1"/>
+<text x="945"  y="637" font-family="monospace" font-size="10" fill="#111827" text-anchor="middle" font-weight="bold">dev/video/primary0</text>
+<text x="945"  y="651" font-family="monospace" font-size="9"  fill="#374151" text-anchor="middle">VIDEO_PAINT_AREA ioctl → VGA</text>
+
+<rect x="1090" y="618" width="295" height="48" rx="4" fill="#D1D5DB" stroke="#6B7280" stroke-width="1"/>
+<text x="1237" y="637" font-family="monospace" font-size="10" fill="#111827" text-anchor="middle" font-weight="bold">dev/input/*</text>
+<text x="1237" y="651" font-family="monospace" font-size="9"  fill="#374151" text-anchor="middle">mouse0 · keyboard0 → EventServer</text>
+
+<!-- ===== Vertical arrows (client side) ===== -->
+<line x1="235" y1="76"  x2="235" y2="90"  stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="235" y1="268" x2="235" y2="290" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="235" y1="428" x2="235" y2="453" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="235" y1="593" x2="235" y2="616" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr)"/>
+
+<!-- ===== Vertical arrows (server side) ===== -->
+<line x1="1165" y1="268" x2="1165" y2="290" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="1165" y1="428" x2="1165" y2="453" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="1165" y1="593" x2="1165" y2="616" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr)"/>
+
+<!-- ===== Legend ===== -->
+<rect x="10" y="683" width="1380" height="68" rx="6" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1"/>
+<text x="22" y="700" font-family="monospace" font-size="11" fill="#374151" font-weight="bold">Legend</text>
+
+<rect x="90"  y="688" width="18" height="13" rx="2" fill="#BBF7D0" stroke="#059669" stroke-width="1"/>
+<text x="114" y="699" font-family="monospace" font-size="11" fill="#374151">Portable core (client + server — no OS knowledge, runs anywhere)</text>
+
+<rect x="90"  y="707" width="18" height="13" rx="2" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1"/>
+<text x="114" y="718" font-family="monospace" font-size="11" fill="#374151">mkfree wire protocol (completely portable — just bytes, no OS types)</text>
+
+<rect x="600" y="688" width="18" height="13" rx="2" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1"/>
+<text x="624" y="699" font-family="monospace" font-size="11" fill="#374151">Interface contracts (abstract — OS-independent, pure virtual)</text>
+
+<rect x="600" y="707" width="18" height="13" rx="2" fill="#FED7AA" stroke="#EA580C" stroke-width="1"/>
+<text x="624" y="718" font-family="monospace" font-size="11" fill="#374151">mkfreeOS implementations (OS-specific — GUI layer, one per platform)</text>
+
+<rect x="1130" y="688" width="18" height="13" rx="2" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1"/>
+<text x="1154" y="699" font-family="monospace" font-size="11" fill="#374151">Hardware / OS primitives</text>
+<text x="1130" y="718" font-family="monospace" font-size="11" fill="#6B7280">- - -  platform boundary</text>
+
+</svg>

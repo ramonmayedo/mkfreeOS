@@ -16,7 +16,7 @@ This folder documents the kernel and OS internals for contributors and reference
 | [vfs.md](vfs.md) | Virtual filesystem — volume manager, storage stack (IDE → FAT32 → VFS) |
 | [ipc-sockets.md](ipc-sockets.md) | IPC message queue and AF_LOCAL socket subsystem |
 | [devices-drivers.md](devices-drivers.md) | Device manager pub-sub model, bus enumeration, driver pattern |
-| [window-server.md](window-server.md) | Window server wire protocol, events, shared-memory canvas |
+| [windowing/](windowing/README.md) | Window server — architecture, transport, wire protocol, shared-memory canvas |
 | [syscall-abi.md](syscall-abi.md) | Full syscall ABI — all commands and subcommands |
 | [boot-sequence.md](boot-sequence.md) | 5-phase kernel boot, two-mode concurrency, init.elf launch |
 | [kernel-object-model.md](kernel-object-model.md) | IDevice, IProcessHandleObject, handle table, queryInterface pattern |
