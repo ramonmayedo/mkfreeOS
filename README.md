@@ -50,6 +50,29 @@ mkfreeOS is a bare-metal OS built without relying on any existing OS or standard
               Hardware / QEMU / Bochs
 ```
 
+## Disk layout design
+
+mkfreeOS uses two separate disk images by design:
+
+```
+Disk 0 — boot.img (raw, 1.5 MB)        Disk 1 — disk.img (FAT filesystem)
+┌──────────────────────────┐            ┌──────────────────────────┐
+│ Sector 0–1  : bootloader │            │ /bin/        GUI apps    │
+│ Sector 2–55 : soloader   │            │ /system/bin/ utilities   │
+│ Sector 56+  : kernel.bin │            │ /system/fonts/           │
+└──────────────────────────┘            │ /system/cursors/         │
+                                        │ /system/keyboard/        │
+                                        └──────────────────────────┘
+```
+
+**Why two disks?**
+
+When building an OS from zero, the first challenge is loading your own kernel before any filesystem driver exists. The simplest and most instructive solution is to place the kernel at a fixed, known offset on the disk and read it with raw sector I/O — no filesystem, no parsing, no abstractions. That is what `boot.img` is: a hand-assembled binary where every byte has a predetermined position. The bootloader finds the kernel the same way a BIOS finds the boot sector: by sector number, not by name.
+
+Once the kernel is running and the IDE driver is up, a real filesystem becomes practical. `disk.img` is a standard FAT volume that the kernel mounts as the root filesystem. All userland binaries, fonts, keyboard layouts, and assets live here, manageable with standard tools (`mtools`, `mkdosfs`) without touching the boot chain.
+
+This split reflects a fundamental principle in low-level systems work: **keep boot-time simple and explicit**. The boot path has to work before anything else does, so it must depend on as little as possible. By isolating it in a raw image, the boot chain never touches the filesystem code — if the FAT driver has a bug, the kernel still loads. The two disks also map naturally to the two phases of execution: loading (raw, sector-addressed) and running (filesystem, name-addressed).
+
 ## Future direction — AI-driven policy modules
 
 The contract-based architecture opens an interesting direction beyond
@@ -85,6 +108,25 @@ src/
 ├── root/           runtime filesystem mirror — deployed to disk.img
 └── tools/          development tools
 ```
+
+## Try it (no build required)
+
+A pre-built release is included in `src/release/`. You only need QEMU installed.
+
+Run `src/release/run-qemu.bat` (Windows) or use the equivalent QEMU command from the [Run](#run) section pointing to the images in `src/release/`.
+
+The two disk images in the release folder are:
+
+| File | Contents |
+|---|---|
+| `boot.img` | Raw 1.5 MB bootable disk — MBR boot sector + secondary loader (soloader) + `kernel.bin` embedded at sector 56, produced by NASM |
+| `disk.img` | FAT filesystem — userland ELFs, fonts, keyboard layouts, cursors |
+
+The boot sequence: BIOS → boot sector (`boot.img` sectors 0–1) → soloader (`boot.img` sectors 2–55) → loads `kernel.bin` from raw sectors of `boot.img` (sector 56+) → kernel mounts `disk.img` as the root filesystem.
+
+**To update the release after a build**, run `src\prepare-release.bat` from `src/`.
+
+---
 
 ## Prerequisites
 
