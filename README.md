@@ -113,9 +113,9 @@ src/
 
 A pre-built release is included in `src/release/`. You only need QEMU installed.
 
-Run `src/release/run-qemu.bat` (Windows) or use the equivalent QEMU command from the [Run](#run) section pointing to the images in `src/release/`.
+Download the latest release zip from the [Releases](../../releases) page, extract it, and run `run-qemu.bat`. You only need QEMU installed.
 
-The two disk images in the release folder are:
+The two disk images in the release are:
 
 | File | Contents |
 |---|---|
@@ -123,8 +123,6 @@ The two disk images in the release folder are:
 | `disk.img` | FAT filesystem — userland ELFs, fonts, keyboard layouts, cursors |
 
 The boot sequence: BIOS → boot sector (`boot.img` sectors 0–1) → soloader (`boot.img` sectors 2–55) → loads `kernel.bin` from raw sectors of `boot.img` (sector 56+) → kernel mounts `disk.img` as the root filesystem.
-
-**To update the release after a build**, run `src\prepare-release.bat` from `src/`.
 
 ---
 
