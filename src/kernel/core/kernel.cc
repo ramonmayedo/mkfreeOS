@@ -40,10 +40,12 @@ static void boot_finalize(void *)
     core.console.printf("MKFREE kernel ready  h:%i m:%i s:%i /n", dt.hour, dt.minute, dt.second);
     core.console.printf("MKFREE kernel ready  y:%i m:%i d:%i /n", dt.year, dt.month, dt.day);
 
+    core.busManager.scanBuses();
+
+
     core.log.printf("[BF] pre storageManager.start /n");
-    //Scheduler activo aqui — necesario para async DMA en MBR/FAT probes.
     //storageManager.start() dispara blockManager.start(), que notifica a
-    //partitionManager sobre los discos ya capturados (setup se hizo en start()).
+    //partitionManager sobre los discos capturados por scanBuses().
     core.storageManager.start();
     core.log.printf("[BF] post storageManager.start /n");
 
@@ -127,8 +129,6 @@ void start()
     core.storageManager.initialize();                 //setup: subscribe partitionManager + registra drivers
     installDrivers(&core.deviceManager);              //subscribers antes de publicar
     installPlatformDevices(&core.deviceManager);      //CPU + PCI + IDE + Vga + RtcCmos
-    core.busManager.scanBuses();                       //pci.scan + ide.scan → BlockManager captura silencioso
-    //MBR probes se disparan en boot_finalize via storageManager.start() (scheduler activo).
 
     core.kernelServices.init(&core.clock);
 
