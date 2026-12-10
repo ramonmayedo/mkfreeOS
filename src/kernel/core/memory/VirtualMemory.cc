@@ -64,13 +64,6 @@ void VirtualMemory::initialize() {
     core.log.printf("[VM] step 6 DONE /n");
 }
 
-void VirtualMemory::enableConcurrency() {
-    //Los 3 BitmapPageAllocator file-scope pasan a modo concurrent.
-    g_physBitmapAlloc.enableConcurrency();
-    g_kernelPagePoolAlloc.enableConcurrency();
-    g_kernelHeapAlloc.enableConcurrency();
-}
-
 void VirtualMemory::registerPool(MemoryPool* pool) {
     pools.add(pool);
 }

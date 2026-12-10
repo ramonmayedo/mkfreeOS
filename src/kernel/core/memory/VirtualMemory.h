@@ -46,12 +46,6 @@ public:
     IArchVirtualMemory* getArch()          { return arch; }
     IPhysicalMemory*    getPhysicalMemory(){ return phisicalMemory; }
 
-    //Activa el modo concurrente en los BitmapPageAllocator globales de este
-    //modulo (g_physBitmapAlloc, g_kernelPagePoolAlloc, g_kernelHeapAlloc).
-    //Debe llamarse DESPUES de arch.interrupt->initialize() (IDT lista) para
-    //que el sti que hace SpinlockIrq::unlock no dispare IRQ sin handler.
-    void enableConcurrency();
-
 private:
     void  releasePage(u8 *aphisicalAddress);
 

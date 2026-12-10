@@ -25,10 +25,6 @@ public:
     KernelMemoryManager(VirtualMemory* vm);
     void initialize();
 
-    //Activa concurrent mode en g_mmioAllocator y g_dmaAllocator. Llamar
-    //post arch.interrupt->initialize() — ver comentario en VirtualMemory.
-    void enableConcurrency();
-
     DeviceMemory*   createDeviceMemory(u32 phys, u32 size, const char* name = nullptr);
     KernelPagePool* createPool(u32 pages);
 

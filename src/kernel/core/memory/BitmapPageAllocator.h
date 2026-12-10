@@ -4,14 +4,6 @@
 #include "IPageAllocator.h"
 #include "../sync/Spinlock.h"
 
-//Two-mode allocator (mismo patron que Malloc):
-//- Boot early: allocEarly/freeEarly, sin lock. Multiples instancias globales
-//  (VirtualMemory, KernelMemoryManager, SharedMemoryManager) se usan antes
-//  de que arch.interrupt->initialize() monte la IDT. Un SpinlockIrq::unlock
-//  en ese punto haria un `sti` que dispara IRQ pendiente sin handler →
-//  triple fault (Fase 2.7.1 rompio Bochs asi).
-//- Post enableConcurrency(): allocConcurrent/freeConcurrent con SpinlockIrq.
-//Cero if en el hot path — un solo indirect call por allocate/free.
 class BitmapPageAllocator : public IPageAllocator {
 public:
     BitmapPageAllocator();
@@ -22,23 +14,9 @@ public:
     u32  totalPages() override;
     u32  usedPages()  override;
 
-    //Swap unico: reemplaza dispatchers early por concurrent.
-    //Debe llamarse DESPUES de arch.interrupt->initialize() (IDT lista).
-    void enableConcurrency();
-
 private:
     u32  allocateUnlocked(u32 count);
     void freeUnlocked(u32 index, u32 count);
-
-    typedef u32  (*AllocFn)(BitmapPageAllocator* self, u32 count);
-    typedef void (*FreeFn) (BitmapPageAllocator* self, u32 index, u32 count);
-    static u32   allocEarly     (BitmapPageAllocator* self, u32 count);
-    static void  freeEarly      (BitmapPageAllocator* self, u32 index, u32 count);
-    static u32   allocConcurrent(BitmapPageAllocator* self, u32 count);
-    static void  freeConcurrent (BitmapPageAllocator* self, u32 index, u32 count);
-
-    AllocFn     _allocFn;
-    FreeFn      _freeFn;
 
     u8*         bitmap;
     u32         pageCount;
@@ -48,7 +26,6 @@ private:
     //off por ms bajo SpinlockIrq → keyboard buffer full en Bochs. Con hint,
     //scan tipico O(count).
     u32         hintBit;
-    //Solo tocado por los dispatchers concurrent (post enableConcurrency).
     SpinlockIrq allocLock;
 };
 

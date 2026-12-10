@@ -26,41 +26,16 @@ extern KernelCore core;
 extern Arch arch;
 
 Malloc::Malloc()
-    : _mallocFn(&Malloc::mallocEarly),
-      _freeFn(&Malloc::freeEarly),
-      pool(nullptr), heapStart(0), heapEnd(0), heapPtr(0) {}
+    : pool(nullptr), heapStart(0), heapEnd(0), heapPtr(0) {}
 
-//---- Entry points públicos: 1 indirect call, cero branch ------------------
-
-void *Malloc::malloc(u32 asize)  { return _mallocFn(this, asize); }
-void  Malloc::free  (void *ptr)  { _freeFn(this, ptr); }
-
-void Malloc::enableConcurrency() {
-    //Single-thread aún en el momento del swap (invariante mantenida por el
-    //flow secuencial de kernel.cc::start). No hace falta atomic — el context
-    //switch subsiguiente actúa como full memory barrier para threads futuros.
-    _mallocFn = &Malloc::mallocConcurrent;
-    _freeFn   = &Malloc::freeConcurrent;
+void *Malloc::malloc(u32 asize) {
+    LockGuard<SpinlockIrq> guard(&heapLock);
+    return allocateUnlocked(asize);
 }
 
-//---- Dispatchers estáticos ------------------------------------------------
-
-void *Malloc::mallocEarly(Malloc *self, u32 size) {
-    return self->allocateUnlocked(size);
-}
-
-void Malloc::freeEarly(Malloc *self, void *ptr) {
-    self->freeUnlocked(ptr);
-}
-
-void *Malloc::mallocConcurrent(Malloc *self, u32 size) {
-    LockGuard<SpinlockIrq> guard(&self->heapLock);
-    return self->allocateUnlocked(size);
-}
-
-void Malloc::freeConcurrent(Malloc *self, void *ptr) {
-    LockGuard<SpinlockIrq> guard(&self->heapLock);
-    self->freeUnlocked(ptr);
+void Malloc::free(void *ptr) {
+    LockGuard<SpinlockIrq> guard(&heapLock);
+    freeUnlocked(ptr);
 }
 
 void Malloc::initialize(MemoryPool *apool)
@@ -96,9 +71,7 @@ void Malloc::integrityCheck(const char *tag)
     }
 }
 
-//Engine real — asume atomicidad externa (garantizada por el dispatcher
-//correspondiente: single-thread en early boot, SpinlockIrq en runtime).
-//NO tomar heapLock aquí — los dispatchers lo hacen si corresponde.
+//Caller holds heapLock.
 void *Malloc::allocateUnlocked(u32 asize)
 {
     u32 realSize;
@@ -198,7 +171,7 @@ void *Malloc::bsrk(u32 anpages)
     return blockMemory;
 }
 
-//Engine real — ver allocateUnlocked arriba.
+//Caller holds heapLock.
 void Malloc::freeUnlocked(void *amemory)
 {
     u8 *memoryPtr = (u8 *)amemory;

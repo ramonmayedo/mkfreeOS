@@ -1,5 +1,6 @@
 #include "DeviceManager.h"
 #include "../../contracts/managers/IDeviceSubscriber.h"
+#include "../sync/LockGuard.h"
 //#include "IDevice.h"                            // → contracts/devices/
 #include "../../contracts/devices/IDevice.h"
 #include "../../contracts/devices/IDeviceInfo.h"
@@ -17,28 +18,17 @@
 
 extern KernelCore core;
 
-void DeviceManager::initialize() {
-    //Ya no se auto-registra en el VFS — de eso se encarga DeviceNamespace
-    //(IVirtualMount de "dev/") que envuelve a este manager.
-    _concurrent = false;
-}
-
-//Post arch.interrupt->initialize(): sti unconditional del SpinlockIrq::unlock
-//ya no dispara IRQ sin handler. Ver Fase 2.7.4-fix.
-void DeviceManager::enableConcurrency() {
-    _concurrent = true;
-}
+void DeviceManager::initialize() {}
 
 IProcessHandleObject* DeviceManager::openRootDirectory() {
     DirectoryObject* dir = new DirectoryObject();
-    if (_concurrent) lock.lock();
+    LockGuard<SpinlockIrq> g(&lock);
     int n = families.count();
     for (int i = 0; i < n; i++) {
         DeviceFamily* f = families.getItem(i);
         if (!dir->hasEntry(f->className))
             dir->addEntry(f->className, ATTRK_DIRECTORY);
     }
-    if (_concurrent) lock.unlock();
     return dir;
 }
 
@@ -47,7 +37,7 @@ IProcessHandleObject* DeviceManager::openCategoryDirectory(const char* cat) {
     KConversion conv;
     char nameBuf[64];
     char idxStr[12];
-    if (_concurrent) lock.lock();
+    LockGuard<SpinlockIrq> g(&lock);
     int n = devices.count();
     for (int i = 0; i < n; i++) {
         DeviceEntry* e = devices.getItem(i);
@@ -60,21 +50,17 @@ IProcessHandleObject* DeviceManager::openCategoryDirectory(const char* cat) {
         nameBuf[pos] = 0;
         dir->addEntry(nameBuf, ATTRK_ARCHIVE);
     }
-    if (_concurrent) lock.unlock();
     return dir;
 }
 
 void DeviceManager::subscribe(IDeviceSubscriber* s) {
-    if (_concurrent) lock.lock();
+    LockGuard<SpinlockIrq> g(&lock);
     subscribers.add(s);
-    if (_concurrent) lock.unlock();
 }
 
 void DeviceManager::addDevice(IDevice* device) {
     if (!device) return;
 
-    //IDeviceExport es opcional — sin él el device NO aparece en el namespace
-    //VFS (raw / interno), pero los subscribers sí son notificados.
     IDeviceExport* info = (IDeviceExport*) device->queryInterface(IID_DEVICE_EXPORT);
 
     //Snapshot de subscribers bajo lock; notify FUERA del lock (callback
@@ -83,18 +69,18 @@ void DeviceManager::addDevice(IDevice* device) {
     IDeviceSubscriber* subs[MAX_SUBS];
     int m = 0;
 
-    if (_concurrent) lock.lock();
-    if (info) {
-        const char* className = info->getClassName();
-        const char* baseName  = info->getName();
-        //allocateIndex bajo el mismo lock — coordinacion families/devices atomica.
-        u32 index = allocateIndexLocked(className, baseName);
-        devices.add(new DeviceEntry{ className, baseName, index, device });
+    {
+        LockGuard<SpinlockIrq> g(&lock);
+        if (info) {
+            const char* className = info->getClassName();
+            const char* baseName  = info->getName();
+            u32 index = allocateIndexLocked(className, baseName);
+            devices.add(new DeviceEntry{ className, baseName, index, device });
+        }
+        int n = subscribers.count();
+        m = n < MAX_SUBS ? n : MAX_SUBS;
+        for (int i = 0; i < m; i++) subs[i] = subscribers.getItem(i);
     }
-    int n = subscribers.count();
-    m = n < MAX_SUBS ? n : MAX_SUBS;
-    for (int i = 0; i < m; i++) subs[i] = subscribers.getItem(i);
-    if (_concurrent) lock.unlock();
 
     for (int i = 0; i < m; i++)
         subs[i]->onDevice(device, this);
@@ -114,17 +100,14 @@ u32 DeviceManager::allocateIndexLocked(const char* className, const char* baseNa
 }
 
 u32 DeviceManager::allocateIndex(const char* className, const char* baseName) {
-    //Wrapper publico legacy — no usado ya (addDevice usa allocateIndexLocked).
-    if (_concurrent) lock.lock();
-    u32 idx = allocateIndexLocked(className, baseName);
-    if (_concurrent) lock.unlock();
-    return idx;
+    LockGuard<SpinlockIrq> g(&lock);
+    return allocateIndexLocked(className, baseName);
 }
 
 IDevice* DeviceManager::getDevice(const char* category, const char* device) {
     KConversion conv;
     char idxStr[12];
-    if (_concurrent) lock.lock();
+    LockGuard<SpinlockIrq> g(&lock);
     int n = devices.count();
     IDevice* found = nullptr;
     for (int i = 0; i < n; i++) {
@@ -137,7 +120,6 @@ IDevice* DeviceManager::getDevice(const char* category, const char* device) {
         found = e->device;
         break;
     }
-    if (_concurrent) lock.unlock();
     return found;
 }
 

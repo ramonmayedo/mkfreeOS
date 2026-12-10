@@ -2,11 +2,9 @@
 #include "../sync/LockGuard.h"
 
 BitmapPageAllocator::BitmapPageAllocator()
-    : _allocFn(&allocEarly), _freeFn(&freeEarly),
-      bitmap(nullptr), pageCount(0), used(0), hintBit(0) {}
+    : bitmap(nullptr), pageCount(0), used(0), hintBit(0) {}
 
 void BitmapPageAllocator::initialize(u32 atotalPages, u32 reservedPages, u8* memory) {
-    //Boot single-thread — sin lock aqui. Cero cambio del bitmap setup.
     bitmap    = memory;
     pageCount = atotalPages;
     used      = 0;
@@ -24,7 +22,6 @@ void BitmapPageAllocator::initialize(u32 atotalPages, u32 reservedPages, u8* mem
     hintBit = reservedPages;   //arrancar el scan justo despues del area reservada
 }
 
-//---- Engine (impl real, unlocked). Reusado por ambos dispatchers. ----------
 //
 //Scan next-fit: empieza en hintBit (ultima posicion alocada) para saltear
 //el area ya consumida. Al terminar el bitmap sin encontrar hueco, hace UN
@@ -81,29 +78,13 @@ void BitmapPageAllocator::freeUnlocked(u32 index, u32 count) {
     if (index < hintBit) hintBit = index;
 }
 
-//---- Dispatchers estaticos (`self` params) ---------------------------------
-u32  BitmapPageAllocator::allocEarly(BitmapPageAllocator* self, u32 count) {
-    return self->allocateUnlocked(count);
+u32 BitmapPageAllocator::allocatePages(u32 count) {
+    LockGuard<SpinlockIrq> g(&allocLock);
+    return allocateUnlocked(count);
 }
-void BitmapPageAllocator::freeEarly(BitmapPageAllocator* self, u32 index, u32 count) {
-    self->freeUnlocked(index, count);
-}
-u32  BitmapPageAllocator::allocConcurrent(BitmapPageAllocator* self, u32 count) {
-    LockGuard<SpinlockIrq> g(&self->allocLock);
-    return self->allocateUnlocked(count);
-}
-void BitmapPageAllocator::freeConcurrent(BitmapPageAllocator* self, u32 index, u32 count) {
-    LockGuard<SpinlockIrq> g(&self->allocLock);
-    self->freeUnlocked(index, count);
-}
-
-//---- API publica: solo indireccion --------------------------------------
-u32 BitmapPageAllocator::allocatePages(u32 count) { return _allocFn(this, count); }
-void BitmapPageAllocator::freePages(u32 index, u32 count) { _freeFn(this, index, count); }
-
-void BitmapPageAllocator::enableConcurrency() {
-    _allocFn = &allocConcurrent;
-    _freeFn  = &freeConcurrent;
+void BitmapPageAllocator::freePages(u32 index, u32 count) {
+    LockGuard<SpinlockIrq> g(&allocLock);
+    freeUnlocked(index, count);
 }
 
 u32 BitmapPageAllocator::totalPages() { return pageCount; }

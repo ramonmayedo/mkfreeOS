@@ -26,10 +26,7 @@ struct InterruptHandler {
 };
 
 //Estado de IF preservado por saveDisable — opaco al caller (u32 = EFLAGS en x86).
-//Permite anidamiento seguro: restore() NO prende IRQs si el caller ya entraba
-//con IF=0. Cierra los bugs historicos de sti unconditional en SpinlockIrq::unlock
-//que causaron triple-fault en boot early (Malloc, IdeAtaProtocol, BitmapPageAllocator,
-//DeviceManager pre-Fase 2.6a).
+//Permite anidamiento seguro: restore() NO prende IRQs si el caller ya entraba con IF=0.
 struct InterruptState { u32 raw; };
 
 class IArchInterrupt {

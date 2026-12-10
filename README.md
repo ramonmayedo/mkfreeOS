@@ -6,6 +6,10 @@ A hobby operating system kernel for x86/x64, written from scratch in C++ and ass
 
 mkfreeOS is a bare-metal OS built without relying on any existing OS or standard library. It includes a custom bootloader, a preemptive kernel with virtual memory and SMP support, a FAT-based filesystem, a socket-based IPC layer, and a GUI window server with real applications running in user space. The project is under active development.
 
+## Origin
+
+This project is a continuation and full rewrite of [mkfreeOS1](https://github.com/ramonmayedo/mkfreeOS1).
+
 ## Features
 
 - **Architectures** — x86 (32-bit) and x64 (64-bit)

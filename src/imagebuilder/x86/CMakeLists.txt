@@ -30,7 +30,7 @@ add_custom_command(
             -o ${IMG_DIR}/disk.img
     DEPENDS ${IMG_SRC}/image.asm
             bootloader
-            kernel
+            kernel_bin
             ${CMAKE_BINARY_DIR}/bootloader/x86/bootloader.o
             ${CMAKE_BINARY_DIR}/bootloader/x86/soloader.o
             ${CMAKE_BINARY_DIR}/bootloader/x86/loader.bin

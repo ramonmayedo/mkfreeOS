@@ -62,7 +62,7 @@ add_custom_command(
             -o ${ISO_DIR}/bootloader.o
     DEPENDS ${ISO_SRC}/bootloader.asm
             ${ISO_DIR}/loader.bin
-            kernel                                            # kernel.bin en build/kernel/
+            kernel_bin
     WORKING_DIRECTORY ${ISO_PARENT}
     COMMENT "isokernel: nasm bootloader.asm -> bootloader.o (INCBIN loader.bin + kernel.bin)"
 )

@@ -146,17 +146,6 @@ void start()
     arch.cpu->initializeCPUs();
     arch.cpu->startKernel();
 
-    //Punto de activación de concurrencia: de aquí en adelante, los allocators
-    //adquieren SpinlockIrq. Antes de esta línea, el flow secuencial de start()
-    //garantiza single-thread invariant. IDT y arch.interrupt ya están
-    //inicializados en este punto, por lo que cli/sti internos del SpinlockIrq
-    //(que hacen sti unconditional en unlock) son seguros.
-    virtualMemory->enableConcurrency();          //g_phys/kernelPagePool/kernelHeap allocators
-    kernelMemory->enableConcurrency();           //g_mmio/g_dma allocators
-    processMemory->shared()->enableConcurrency();//g_sharedAlloc
-    core.deviceManager.enableConcurrency();      //subscribers/devices/families
-    core.malloc.enableConcurrency();
-
     kernel();
 }
 

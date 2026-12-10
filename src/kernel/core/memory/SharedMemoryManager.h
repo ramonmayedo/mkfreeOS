@@ -19,10 +19,6 @@ public:
     SharedMemoryManager(VirtualMemory* vm);
     void initialize();
 
-    //Activa concurrent mode en g_sharedAlloc. Llamar post
-    //arch.interrupt->initialize() — ver comentario en VirtualMemory.
-    void enableConcurrency();
-
     SharedMemoryRegion* create   (int key, u32 size);
     SharedMemoryRegion* findById (u32 id);          //solo no-zombie
     SharedMemoryRegion* findByKey(int key);         //solo no-zombie

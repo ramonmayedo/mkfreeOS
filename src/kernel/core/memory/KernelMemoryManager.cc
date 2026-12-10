@@ -37,11 +37,6 @@ void KernelMemoryManager::initialize() {
     dmaRegionCount = 0;
 }
 
-void KernelMemoryManager::enableConcurrency() {
-    g_mmioAllocator.enableConcurrency();
-    g_dmaAllocator.enableConcurrency();
-}
-
 KernelPagePool* KernelMemoryManager::createPool(u32 pages) {
     KernelPagePool* pool = new KernelPagePool(pages);
     pools.add(pool);

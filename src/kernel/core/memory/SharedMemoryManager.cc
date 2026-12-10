@@ -27,10 +27,6 @@ void SharedMemoryManager::initialize() {
     nextId = 1;
 }
 
-void SharedMemoryManager::enableConcurrency() {
-    g_sharedAlloc.enableConcurrency();
-}
-
 SharedMemoryRegion* SharedMemoryManager::create(int key, u32 size) {
     u32 pages = (size / VM_PAGE_SIZE) + ((size % VM_PAGE_SIZE) ? 1 : 0);
     if (pages == 0) pages = 1;
